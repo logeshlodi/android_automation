@@ -12,6 +12,9 @@ home: <%= reports %> --tags @home_screen
 gestures: <%= reports %> --tags @gestures
 wip: <%= reports %> --tags @wip
 
+# Learning path (features/learning): locators, waits, screen objects, data tables, device actions.
+learning: <%= reports %> --tags @learning
+
 # OR: scenarios tagged with either tag.
 any: <%= reports %> --tags "@custom_conversions or @home_screen"
 # AND: scenarios that carry both tags (none today; kept to show the syntax).
