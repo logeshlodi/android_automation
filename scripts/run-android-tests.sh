@@ -20,4 +20,11 @@ done
 curl -sf "$APPIUM_URL/status" >/dev/null || { echo "Appium did not start; see reports/appium.log"; exit 1; }
 
 adb devices
+if [ "${CI:-}" = "true" ]; then
+  # Recent emulator images use gesture navigation, where a swipe from the screen edge means "Back".
+  # The gesture scenarios swipe from the edges (open/close the side menu), so CI switches the
+  # emulator to 3-button navigation like the phones these tests were written on.
+  adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton || true
+  sleep 2
+fi
 bundle exec cucumber --profile "$PROFILE"

@@ -12,7 +12,8 @@ When('I press on Menu icon') do
 end
 
 Then('I should see left side menu') do
-  text('Unit Converter')
+  # A menu row, not the title: "Unit Converter" is also the toolbar title, so it passed with the menu closed.
+  expect(text('Favorite conversions')).to be_displayed
 end
 
 When('I press on My conversions button') do
