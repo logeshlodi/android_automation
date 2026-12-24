@@ -18,6 +18,20 @@ Appium::Driver.new(AndroidAutomation::AppiumConfig.options, true)
 # in the learning path show the cleaner alternative of passing the driver explicitly.
 Appium.promote_appium_methods Object
 
+# Android 14+ shows "This app was built for an older version of Android" over apps with an old
+# targetSdk (this one targets 23), usually on the first launch after install. Tap OK whenever it
+# appears so every scenario starts on the app itself. Handling system pop-ups is part of mobile testing.
+def dismiss_old_android_warning(timeout: 15)
+  $driver.no_wait # find_elements returns at once instead of waiting the implicit wait
+  Selenium::WebDriver::Wait.new(timeout: timeout, interval: 0.5,
+                                message: 'neither the app nor the old-Android warning appeared').until do
+    $driver.find_elements(id: 'android:id/button1').first&.click
+    $driver.find_elements(id: 'action_search').any?
+  end
+ensure
+  $driver.set_implicit_wait($driver.default_wait)
+end
+
 # Scrolls a picker list from the top until a row with the text appears, then taps it.
 # Stops when the screen no longer changes, which means the end of the list was reached.
 def find_in_list(value)

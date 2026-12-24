@@ -12,6 +12,7 @@ end
 # so favourites and history from one scenario never leak into the next (test isolation).
 Before do
   $driver.start_driver
+  dismiss_old_android_warning
 end
 
 After do |scenario|
