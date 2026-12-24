@@ -1,0 +1,19 @@
+# Test output (regenerated on every run)
+reports/
+screenshots/
+*.log
+
+# Dependencies
+node_modules/
+vendor/bundle/
+.bundle/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local settings and secrets (device ids, cloud keys)
+.env

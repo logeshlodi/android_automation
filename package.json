@@ -1,0 +1,17 @@
+{
+  "name": "android-automation",
+  "private": true,
+  "description": "Pins the Appium server and its Android driver so every machine and CI run the same versions.",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "appium": "appium --log-timestamp",
+    "appium:drivers": "appium driver list --installed",
+    "appium:doctor": "appium driver doctor uiautomator2"
+  },
+  "devDependencies": {
+    "appium": "4.1.0",
+    "appium-uiautomator2-driver": "10.12.0"
+  }
+}

@@ -1,41 +1,37 @@
-require "appium_lib"
-require "pry"
+# frozen_string_literal: true
 
+# Cucumber loads env.rb before any other file in features/support, so it is the place to
+# require libraries and create the Appium driver object (the session itself starts in hooks.rb).
+require 'appium_lib'
+require 'fileutils'
+require 'rspec/expectations'
+require 'pry' if ENV['DEBUG'] # DEBUG=1 bundle exec cucumber ... then use binding.pry while debugging
+require_relative '../../lib/android_automation'
 
-#define capabilities
-def caps
-  { caps: {
-      deviceName: "Anyname",
-      platformName: "Android",
-      app: (File.join(File.dirname(__FILE__), "PreciseUnitConversion.apk")),
-      appPackage: "com.ba.universalconverter",
-      appActivity: "MainConverterActivity",
-      newCommandTimeout: "3600"
-  }}
-end
+World(RSpec::Matchers)
 
-#appium driver constructor
-Appium::Driver.new(caps, true)
+# Creates $driver (global_driver = true). No connection is made until $driver.start_driver.
+Appium::Driver.new(AndroidAutomation::AppiumConfig.options, true)
 
+# Makes $driver methods (find_element, text, exists, ...) callable directly inside step definitions.
+# Simple for learning; the trade-off is that every Ruby object gets these methods. The screen objects
+# in the learning path show the cleaner alternative of passing the driver explicitly.
 Appium.promote_appium_methods Object
 
-#function to find element in list
+# Scrolls a picker list from the top until a row with the text appears, then taps it.
+# Stops when the screen no longer changes, which means the end of the list was reached.
 def find_in_list(value)
-  3.times { Appium::TouchAction.new.swipe(start_x: 0.5, start_y: 0.2, end_x: 0.5, end_y:0.8 , duration: 600).perform }
+  core = $driver.driver
+  3.times { AndroidAutomation::Gestures.swipe(core, from: [0.5, 0.2], to: [0.5, 0.8]) }
   current_screen = get_source
-  previous_screen = ""
-  until (exists { text(value) }) || (current_screen == previous_screen) do
-    Appium::TouchAction.new.swipe(start_x: 0.5, start_y: 0.8, end_x: 0.5, end_y:0.4 , duration: 1000).perform
+  previous_screen = ''
+  until exists { text(value) } || current_screen == previous_screen
+    AndroidAutomation::Gestures.swipe(core, from: [0.5, 0.8], to: [0.5, 0.4], duration: 1.0)
     previous_screen = current_screen
     current_screen = get_source
   end
 
-  if (exists { text(value) })
-    text(value).click
-  else
-    fail("Can't find element with text #{value}")
-  end
+  raise "Can't find element with text #{value}" unless exists { text(value) }
 
-
-
+  text(value).click
 end

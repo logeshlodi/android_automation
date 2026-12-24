@@ -1,13 +1,21 @@
-main: --tag @main_menu --format html --out report.html --format pretty
+# Cucumber profiles. Run one with: bundle exec cucumber --profile <name>   (short: -p <name>)
+# Tag expressions use "and", "or", "not" (the old "@a,@b" and "-t @a -t @b" forms were removed in Cucumber 4).
+<% require 'fileutils'; FileUtils.mkdir_p('reports') # report folder must exist before the formatters open their files %>
+<% reports = "--format pretty --format html --out reports/report.html --format junit --out reports/junit --publish-quiet" %>
 
-custom: --tag @custom_conversions --format html --out report.html --format pretty
+# Everything that is ready (scenarios tagged @wip are still being written).
+default: <%= reports %> --tags "not @wip"
 
-home: --tag @home_screen --format html --out report.html --format pretty
+main: <%= reports %> --tags @main_menu
+custom: <%= reports %> --tags @custom_conversions
+home: <%= reports %> --tags @home_screen
+gestures: <%= reports %> --tags @gestures
+wip: <%= reports %> --tags @wip
 
-any: --tag @custom_conversions,@home_screen --format html --out report.html --format pretty
+# OR: scenarios tagged with either tag.
+any: <%= reports %> --tags "@custom_conversions or @home_screen"
+# AND: scenarios that carry both tags (none today; kept to show the syntax).
+strict: <%= reports %> --tags "@custom_conversions and @home_screen"
 
-strict: --tag @custom_conversions -t @home_screen --format html --out report.html --format pretty
-
-wip: -t @wip --format html --out report.html --format pretty
-
-gestures: -t @gestures --format html --out report.html --format pretty
+# CI: re-runs a failed scenario once, since emulators are slower and noisier than a real phone.
+ci: <%= reports %> --tags "not @wip" --retry 1
