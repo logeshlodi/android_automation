@@ -20,6 +20,10 @@ After do |scenario|
       file = File.join(SCREENSHOT_DIR, "#{Time.now.strftime('%Y-%m-%d_%H.%M.%S')}.png")
       $driver.screenshot(file)
       attach(file, 'image/png') # `embed` was removed in Cucumber 4; `attach` puts it in the HTML report
+      # The screen's element tree (XML) shows which ids and texts were really there.
+      source = $driver.get_source
+      attach(source, 'text/xml')
+      log(source[0, 8000]) if ENV['CI'] # CI logs are often easier to reach than downloaded reports
     rescue StandardError => e
       log("Could not take a failure screenshot: #{e.message}")
     end

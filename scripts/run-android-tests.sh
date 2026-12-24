@@ -9,7 +9,7 @@ PROFILE="${1:-default}"
 APPIUM_URL="${APPIUM_SERVER_URL:-http://127.0.0.1:4723}"
 mkdir -p reports
 
-npx appium --log-timestamp --log reports/appium.log &
+npx appium --log-timestamp --log-no-colors >reports/appium.log 2>&1 &
 APPIUM_PID=$!
 trap 'kill "$APPIUM_PID" 2>/dev/null || true' EXIT
 
