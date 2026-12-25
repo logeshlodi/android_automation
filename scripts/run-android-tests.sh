@@ -21,13 +21,16 @@ curl -sf "$APPIUM_URL/status" >/dev/null || { echo "Appium did not start; see re
 
 adb devices
 if [ "${CI:-}" = "true" ]; then
+  # Slow CI emulators sometimes show "<app> isn't responding" over the app under test. This setting
+  # hides crash/ANR dialogs; Android reads it on the next configuration change (the overlay below).
+  adb shell settings put global hide_error_dialogs 1 || true
+  adb shell settings put global anr_show_background 0 || true
   # Recent emulator images use gesture navigation, where a swipe from the screen edge means "Back".
   # The gesture scenarios swipe from the edges (open/close the side menu), so CI switches the
   # emulator to 3-button navigation like the phones these tests were written on.
   adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton || true
-  # Do not show "app isn't responding" dialogs for slow background apps (the launcher) on the CI emulator.
-  adb shell settings put global anr_show_background 0 || true
-  sleep 2
+  sleep 5
   echo "navigation_mode (0 = 3-button, 2 = gesture): $(adb shell settings get secure navigation_mode)"
+  echo "hide_error_dialogs: $(adb shell settings get global hide_error_dialogs)"
 fi
 bundle exec cucumber --profile "$PROFILE"
