@@ -61,7 +61,9 @@ Then('I press return button on soft keyboard') do
 end
 
 Then('I see {string} as a current unit converter') do |current_unit|
-  title = find_element(id: 'action_bar').find_element(xpath: ".//android.widget.TextView[@text='#{current_unit}']")
+  # Searches the whole screen ("//"), not just the toolbar: the Calculator title lives in the
+  # right-hand side panel that the swipe opens, outside the action bar.
+  title = find_element(xpath: "//android.widget.TextView[@text='#{current_unit}']")
   expect(title).to be_displayed
 end
 
