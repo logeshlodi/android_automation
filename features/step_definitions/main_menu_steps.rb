@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
 Given('I land on home screen') do
-  # find_element waits up to the implicit wait (IMPLICIT_WAIT, 10 s by default) for each icon.
+  # find_element waits up to the implicit wait (IMPLICIT_WAIT, 10 s by default) for each element.
+  # Waiting for the keypad too means the screen has finished loading before the first gesture.
   find_element(id: 'action_search')
   find_element(id: 'action_add_favorites')
+  expect(find_element(id: 'keypad')).to be_displayed
 end
 
 When('I press on Menu icon') do

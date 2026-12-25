@@ -38,6 +38,12 @@ RSpec.describe AndroidAutomation::Gestures do
     end
     let(:driver) { instance_double(Appium::Core::Base::Driver, window_size: size, action: builder) }
 
+    it 'holds the finger down for the given time before moving' do
+      described_class.swipe(driver, from: [0.99, 0.5], to: [0.2, 0.5], hold: 0.3)
+
+      expect(builder.calls[2]).to eq([:pause, [], { duration: 0.3 }])
+    end
+
     it 'presses at the start point, moves to the end point and lifts the finger' do
       described_class.swipe(driver, from: [0.01, 0.5], to: [0.8, 0.5], duration: 0.6)
 

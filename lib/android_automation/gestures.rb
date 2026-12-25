@@ -13,7 +13,9 @@ module AndroidAutomation
     # @param from [Array(Float, Float)] start point as [x_ratio, y_ratio]
     # @param to [Array(Float, Float)] end point as [x_ratio, y_ratio]
     # @param duration [Float] seconds the finger takes to travel; slower swipes are more reliable
-    def swipe(driver, from:, to:, duration: 0.6)
+    # @param hold [Float] seconds to keep the finger down before moving. Side menus (DrawerLayout)
+    #   recognise an edge swipe more reliably when the finger rests on the edge first.
+    def swipe(driver, from:, to:, duration: 0.6, hold: 0.1)
       size = driver.window_size
       start_x, start_y = to_point(size, from)
       end_x, end_y = to_point(size, to)
@@ -21,7 +23,7 @@ module AndroidAutomation
       driver.action
             .move_to_location(start_x, start_y, duration: 0)
             .pointer_down(:left)
-            .pause(duration: 0.1)
+            .pause(duration: hold)
             .move_to_location(end_x, end_y, duration: duration)
             .pointer_up(:left)
             .perform
