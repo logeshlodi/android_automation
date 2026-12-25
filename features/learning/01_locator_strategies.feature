@@ -17,5 +17,5 @@ Feature: Locator strategies
       | unit pickers     | id               | select_unit_spinner                                       |
       | menu icon        | accessibility id | Open navigation drawer                                    |
       | key 7            | xpath            | //android.widget.Button[@text='7']                        |
-      | result           | uiautomator      | new UiSelector().resourceId("com.ba.universalconverter:id/target_value") |
+      | Show All button  | uiautomator      | new UiSelector().resourceId("com.ba.universalconverter:id/btn_show_all").text("SHOW ALL") |
       | keypad buttons   | class name       | android.widget.Button                                     |
