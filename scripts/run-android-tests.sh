@@ -25,6 +25,8 @@ if [ "${CI:-}" = "true" ]; then
   # The gesture scenarios swipe from the edges (open/close the side menu), so CI switches the
   # emulator to 3-button navigation like the phones these tests were written on.
   adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton || true
+  # Do not show "app isn't responding" dialogs for slow background apps (the launcher) on the CI emulator.
+  adb shell settings put global anr_show_background 0 || true
   sleep 2
   echo "navigation_mode (0 = 3-button, 2 = gesture): $(adb shell settings get secure navigation_mode)"
 fi

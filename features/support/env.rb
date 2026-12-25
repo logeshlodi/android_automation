@@ -18,14 +18,18 @@ Appium::Driver.new(AndroidAutomation::AppiumConfig.options, true)
 # in the learning path show the cleaner alternative of passing the driver explicitly.
 Appium.promote_appium_methods Object
 
-# Android 14+ shows "This app was built for an older version of Android" over apps with an old
-# targetSdk (this one targets 23), usually on the first launch after install. Tap OK whenever it
-# appears so every scenario starts on the app itself. Handling system pop-ups is part of mobile testing.
-def dismiss_old_android_warning(timeout: 15)
+# System pop-ups can cover the app when a scenario starts. Handling them in one place keeps every
+# scenario starting on the app itself; dealing with system UI is part of mobile testing.
+#   android:id/button1   "OK" on Android 14+'s "This app was built for an older version of Android"
+#                        (this app targets SDK 23); it usually shows on the first launch after install
+#   android:id/aerr_wait "Wait" on "<some app> isn't responding", which slow CI emulators show now and then
+SYSTEM_DIALOG_BUTTONS = %w[android:id/button1 android:id/aerr_wait].freeze
+
+def dismiss_system_dialogs(timeout: 20)
   $driver.no_wait # find_elements returns at once instead of waiting the implicit wait
   Selenium::WebDriver::Wait.new(timeout: timeout, interval: 0.5,
-                                message: 'neither the app nor the old-Android warning appeared').until do
-    $driver.find_elements(id: 'android:id/button1').first&.click
+                                message: 'the app did not appear (still covered by a system dialog?)').until do
+    SYSTEM_DIALOG_BUTTONS.each { |id| $driver.find_elements(id: id).first&.click }
     $driver.find_elements(id: 'action_search').any?
   end
 ensure
