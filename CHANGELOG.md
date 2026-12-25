@@ -1,0 +1,24 @@
+# Changelog
+
+## 2.0.0 (2026-12)
+
+### Phase 1: foundation
+- Cucumber 3.1 -> 12.0, appium_lib 10 -> 17, selenium-webdriver 3 -> 4.55; Appium server 4.1.0 and UiAutomator2 10.12.0 pinned in npm
+- W3C capabilities from environment variables; W3C Actions gestures replace TouchAction
+- Fixed: leftover `binding.pry`, wrong right-to-left swipe, `Inch1`/`Link1` typos, removed Cucumber APIs (`embed`, `AfterConfiguration`, old tag syntax), weak side-menu check, toolbar-only title search
+- Android 14 "built for an older version of Android" pop-up handled in a hook
+- Failure screenshot and page source attached to the report
+- Removed committed IDE files, HTML report and screenshots
+- CI: lint, unit tests and step check, then the suite on an Android 14 emulator; Dependabot
+
+### Phase 2: learning path
+- Screen objects (`lib/android_automation/screens`), locator strategies, explicit waits, data tables, device actions
+- RSpec unit tests with a fake driver
+
+### Phase 3: documentation
+- README, learning roadmap, framework design, setup and troubleshooting, interview prep, modernization report
+- Contributing guide, security policy, issue and PR templates, CODEOWNERS
+- MIT licence (the bundled third-party APK is excluded)
+
+## 1.0.0 (2022-04)
+- First version: Cucumber + Appium (Ruby) suite for the Unit Converter app

@@ -66,7 +66,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           cores: 3          # the runner has 4; one is left for Appium and Ruby
-          ram-size: 4096M   # the 2 GB default left the launcher stalling ("isn't responding")
+          ram-size: 4096M   # with less, the launcher stalled and showed "isn't responding" dialogs
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: scripts/run-android-tests.sh ci
