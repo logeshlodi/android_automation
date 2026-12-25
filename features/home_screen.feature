@@ -10,7 +10,7 @@ Feature: Test for Home screen functionality
     Then Left Unit picker value should be "Foot"
     And Right Unit picker value should be "Centimeter"
 
-  Scenario: Show All button should be enabled at launch
+  Scenario: Show All button is disabled at launch and enabled after typing
     Then Show All button should be disabled
     When I type "1" on application keyboard
     Then Show All button should be enabled
@@ -25,7 +25,7 @@ Feature: Test for Home screen functionality
       | 2      | 60.96      |
       | 3      | 91.44      |
       | 9      | 274.32     |
-      |1011    | 30 815.28  |
+      | 1011   | 30 815.28  |
 
 
   Scenario: User able to add current conversion to Favorites list
@@ -49,8 +49,8 @@ Feature: Test for Home screen functionality
     Then I should see result as "<result>"
     Examples:
       | value     | target | result  |
-      | Inch1      | 1      | 2.54    |
-      | Link1     | 1      | 20.1168   |
+      | Inch      | 1      | 2.54    |
+      | Link      | 1      | 20.1168 |
 
   Scenario: User able to convert values
     When I press on Menu icon

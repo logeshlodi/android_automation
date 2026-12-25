@@ -1,26 +1,35 @@
+# frozen_string_literal: true
+
+SCREENSHOT_DIR = 'screenshots'
+
+# Runs once before the first scenario (replaces AfterConfiguration, removed in Cucumber 8).
+BeforeAll do
+  FileUtils.rm_rf(SCREENSHOT_DIR)
+  FileUtils.mkdir_p(SCREENSHOT_DIR)
+end
+
+# A fresh session per scenario: UiAutomator2 clears app data on start (noReset defaults to false),
+# so favourites and history from one scenario never leak into the next (test isolation).
 Before do
   $driver.start_driver
+  dismiss_system_dialogs
 end
 
 After do |scenario|
   if scenario.failed?
-    if !File.directory?("screenshots")
-      FileUtils.mkdir_p("screenshots")
+    begin
+      file = File.join(SCREENSHOT_DIR, "#{Time.now.strftime('%Y-%m-%d_%H.%M.%S')}.png")
+      $driver.screenshot(file)
+      attach(file, 'image/png') # `embed` was removed in Cucumber 4; `attach` puts it in the HTML report
+      # The screen's element tree (XML) shows which ids and texts were really there.
+      source = $driver.get_source
+      attach(source, 'text/xml')
+      # CI logs are often easier to reach than downloaded reports: print a short summary there.
+      log(AndroidAutomation::PageSummary.lines(source).join("\n")) if ENV['CI']
+    rescue StandardError => e
+      log("Could not take a failure screenshot: #{e.message}")
     end
-
-    time_stamp = Time.now.strftime("%Y-%m-%d_%H.%M.%S")
-    screenshot_name = time_stamp + ".png"
-    screenshot_file = File.join("screenshots", screenshot_name)
-    $driver.screenshot(screenshot_file)
-    embed("#{screenshot_file}", "image/png")
-
   end
-
+ensure
   $driver.driver_quit
-
-end
-
-#hook will be executed only once
-AfterConfiguration do
-  FileUtils.rm_r("screenshots") if File.directory?("screenshots")
 end

@@ -1,7 +1,7 @@
 @custom_conversions
 Feature: User able to create and manage custom conversions
 
-  Scenario: User able to create new converions
+  Scenario: User able to create new conversions
     Given I land on home screen
     Then I press on Menu icon
     Then I press on My conversions button

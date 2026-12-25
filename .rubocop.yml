@@ -1,0 +1,27 @@
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - 'vendor/**/*'
+    - 'node_modules/**/*'
+
+# Steps and helpers read better with a little more room than the defaults.
+Layout/LineLength:
+  Max: 130
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+Metrics/AbcSize:
+  Max: 25
+Metrics/MethodLength:
+  Max: 20
+
+# $driver is appium_lib's documented global; Cucumber steps share it on purpose.
+Style/GlobalVars:
+  AllowedVariables:
+    - $driver
+
+Style/Documentation:
+  Exclude:
+    - 'spec/**/*'
