@@ -4,6 +4,7 @@
 ![Ruby](https://img.shields.io/badge/Ruby-3.3%2B-red)
 ![Appium](https://img.shields.io/badge/Appium-4.1-purple)
 ![Cucumber](https://img.shields.io/badge/Cucumber-12-green)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A learning repository for **Android app automation with Appium, Cucumber (BDD) and Ruby**, from a first scenario to screen objects, gestures, device actions and CI on an emulator. Every scenario runs on an Android 14 emulator in GitHub Actions.
 
@@ -110,6 +111,8 @@ Stable ids and accessibility ids over XPath; explicit waits over `sleep`; one se
 - Allure report
 - Replace the bundled 2016 APK with an app built from source
 
-## Contributing and security
+## Contributing, security, licence
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+The code and docs are under the [MIT licence](LICENSE). The bundled app `features/support/PreciseUnitConversion.apk` belongs to its developer and is not covered by it.

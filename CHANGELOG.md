@@ -18,6 +18,7 @@
 ### Phase 3: documentation
 - README, learning roadmap, framework design, setup and troubleshooting, interview prep, modernization report
 - Contributing guide, security policy, issue and PR templates, CODEOWNERS
+- MIT licence (the bundled third-party APK is excluded)
 
 ## 1.0.0 (2022-04)
 - First version: Cucumber + Appium (Ruby) suite for the Unit Converter app

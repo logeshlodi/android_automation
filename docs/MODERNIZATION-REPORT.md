@@ -50,6 +50,7 @@ Validation: every scenario passes on an Android 14 emulator in CI (33 of 33 scen
 | `.idea/`, `report.html`, `screenshots/` | personal IDE files, 1.4 MB generated report, old failure shots | removed (one image kept in `docs/images`) | generated output does not belong in git | no |
 | `README.md` | two lines | full guide | | no |
 | new: `lib/`, `spec/`, `features/learning/`, `docs/`, CI, community files | | added | see PR descriptions | |
+| new: `LICENSE` | no licence | MIT, owner's choice; the bundled APK is excluded | others may reuse the code and docs | no |
 
 ## Code quality report
 
