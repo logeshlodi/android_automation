@@ -26,5 +26,6 @@ if [ "${CI:-}" = "true" ]; then
   # emulator to 3-button navigation like the phones these tests were written on.
   adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton || true
   sleep 2
+  echo "navigation_mode (0 = 3-button, 2 = gesture): $(adb shell settings get secure navigation_mode)"
 fi
 bundle exec cucumber --profile "$PROFILE"

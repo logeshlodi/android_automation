@@ -24,7 +24,8 @@ After do |scenario|
       # The screen's element tree (XML) shows which ids and texts were really there.
       source = $driver.get_source
       attach(source, 'text/xml')
-      log(source[0, 8000]) if ENV['CI'] # CI logs are often easier to reach than downloaded reports
+      # CI logs are often easier to reach than downloaded reports: print a short summary there.
+      log(AndroidAutomation::PageSummary.lines(source).join("\n")) if ENV['CI']
     rescue StandardError => e
       log("Could not take a failure screenshot: #{e.message}")
     end
