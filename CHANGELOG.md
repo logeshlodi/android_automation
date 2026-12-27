@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The search scenario (tagged `@wip`, never run) now runs in CI: "press return button on soft keyboard" sends the keyboard's Search action (`mobile: performEditorAction`) instead of KEYCODE_ENTER, which closed the search without opening the conversion
+
 ## 2.0.0 (2026-12)
 
 ### Phase 1: foundation

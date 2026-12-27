@@ -56,8 +56,10 @@ Then('I type {string} in search field') do |search_text|
 end
 
 Then('I press return button on soft keyboard') do
-  # Android KEYCODE_ENTER (66). Tapping the corner of the screen depended on the keyboard layout.
-  $driver.driver.press_keycode(66)
+  # The keyboard's Search action (an IME editor action), which is what the return key sends in a
+  # search box. The old KEYCODE_ENTER (66) only closed the search on the Android 14 emulator, without
+  # opening the conversion, so the scenario failed. (Changed Dec 2026.)
+  $driver.driver.execute_script('mobile: performEditorAction', { action: 'search' })
 end
 
 Then('I see {string} as a current unit converter') do |current_unit|

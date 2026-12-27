@@ -33,7 +33,8 @@ Feature: Test for Home screen functionality
     When I press on Menu icon
     Then I press on Favorite conversions
     And I verify "Length" added to Favorite conversions list
-  @wip
+  # Was tagged @wip and never ran; runs in CI since Dec 2026 (the return key step now sends the
+  # keyboard's Search action).
   Scenario: User able to search by existing Conversion type
     Then I press on search icon
     Then I type "Temperature" in search field
