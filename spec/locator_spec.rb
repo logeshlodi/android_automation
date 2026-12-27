@@ -2,7 +2,7 @@
 
 require_relative 'spec_helper'
 
-RSpec.describe AndroidAutomation::Locator do
+RSpec.describe AppiumAndroid::Locator do
   it 'maps the names used in feature files to find_element keys' do
     expect(described_class.build('accessibility id', 'Open navigation drawer'))
       .to eq(accessibility_id: 'Open navigation drawer')

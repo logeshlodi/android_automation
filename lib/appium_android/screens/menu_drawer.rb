@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AndroidAutomation
+module AppiumAndroid
   module Screens
     # The navigation drawer that slides in from the left.
     class MenuDrawer < BaseScreen

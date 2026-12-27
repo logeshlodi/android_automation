@@ -1,7 +1,7 @@
 @learning @screen_objects
 Feature: Screen objects
-  The same checks as home_screen.feature, written against screen object classes
-  (lib/android_automation/screens) instead of raw locators in the steps.
+  The same checks as 07_home_screen.feature, written against screen object classes
+  (lib/appium_android/screens) instead of raw locators in the steps.
 
   Background:
     Given the converter is open

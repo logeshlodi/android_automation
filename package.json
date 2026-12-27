@@ -1,5 +1,5 @@
 {
-  "name": "android-automation",
+  "name": "learn-appium-android-ruby",
   "private": true,
   "description": "Pins the Appium server and its Android driver so every machine and CI run the same versions.",
   "engines": {

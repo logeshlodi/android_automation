@@ -1,6 +1,6 @@
-# android_automation
+# learn-appium-android-ruby
 
-[![CI](https://github.com/logeshlodi/android_automation/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/android_automation/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-appium-android-ruby/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-appium-android-ruby/actions/workflows/ci.yml)
 ![Ruby](https://img.shields.io/badge/Ruby-3.3%2B-red)
 ![Appium](https://img.shields.io/badge/Appium-4.1-purple)
 ![Cucumber](https://img.shields.io/badge/Cucumber-12-green)
@@ -38,11 +38,11 @@ App under test: "Unit Converter" (`com.ba.universalconverter` 1.9), bundled at `
 ## Folder structure
 
 ```
-features/                 original features: home_screen, main_menu, custom_conversions, gestures
+features/                 original features 06-09: main_menu, home_screen, gestures, custom_conversions
 features/learning/        learning path 01-05: locators, waits, screen objects, data tables, device actions
 features/step_definitions/
 features/support/         env.rb (driver, helpers), hooks.rb (session, pop-ups, screenshots), the APK
-lib/android_automation/   AppiumConfig, Gestures, Locator, screens/ (screen objects)
+lib/appium_android/       AppiumConfig, Gestures, Locator, screens/ (screen objects)
 spec/                     RSpec unit tests for lib/ (no device)
 docs/                     roadmap, framework design, setup, interview prep, modernization report
 scripts/run-android-tests.sh
@@ -51,7 +51,7 @@ cucumber.yml  Rakefile  Gemfile  package.json
 
 ## Quick start
 
-Prerequisites: Ruby 3.3+, Node.js 22.22.2+, Java 17+, Android SDK with an emulator or a phone. Full guide: [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+Prerequisites: Ruby 3.3+, Node.js 22.22.2+, Java 17+, Android SDK with an emulator or a phone. Full guide: [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 
 ```bash
 bundle install
@@ -66,7 +66,7 @@ scripts/run-android-tests.sh         # starts Appium, runs the default profile o
 |---|---|
 | Everything ready (not `@wip`) | `scripts/run-android-tests.sh` or `bundle exec cucumber` |
 | One profile | `bundle exec cucumber -p home` (`main`, `custom`, `gestures`, `learning`, `any`, `wip`, `ci`) |
-| One feature / one scenario | `bundle exec cucumber features/home_screen.feature:8` |
+| One feature / one scenario | `bundle exec cucumber features/07_home_screen.feature:8` |
 | By tag | `bundle exec cucumber --tags "@conversions and not @wip"` |
 | Unit tests only | `bundle exec rake spec` |
 | Debug with pry | `DEBUG=1 bundle exec cucumber ...` and add `binding.pry` (never commit it) |
@@ -94,10 +94,10 @@ For `bundle exec cucumber`, start Appium first in another terminal: `npm run app
 
 ## Learning roadmap and interview preparation
 
-- [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md): 20 steps in order, with files and commands
-- [docs/FRAMEWORK-DESIGN.md](docs/FRAMEWORK-DESIGN.md): architecture, patterns, enterprise trade-offs, devices and clouds
-- [docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md): beginner to advanced questions, real scenarios, common mistakes
-- [docs/MODERNIZATION-REPORT.md](docs/MODERNIZATION-REPORT.md): what changed in the 2026 update and why
+- [docs/learning-roadmap.md](docs/learning-roadmap.md): 20 steps in order, with files and commands
+- [docs/framework-design.md](docs/framework-design.md): architecture, patterns, enterprise trade-offs, devices and clouds
+- [docs/interview-prep.md](docs/interview-prep.md): beginner to advanced questions, real scenarios, common mistakes
+- [docs/modernization-report.md](docs/modernization-report.md): what changed in the 2026 update and why
 
 ## Best practices shown here
 

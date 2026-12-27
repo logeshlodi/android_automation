@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AndroidAutomation
+module AppiumAndroid
   module Screens
     # History of earlier conversions, newest first.
     class HistoryScreen < BaseScreen

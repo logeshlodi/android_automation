@@ -23,9 +23,9 @@ Then(/^Show All button should be (enabled|disabled)$/) do |state|
   expect(find_element(id: 'btn_show_all').enabled?).to eq(state == 'enabled')
 end
 
-When('I type {string} on application keyboard') do |target|
+When('I type {string} on application keyboard') do |number|
   keypad = find_element(id: 'keypad')
-  target.each_char do |digit|
+  number.each_char do |digit|
     # Relative XPath (.//) searches inside the keypad only; the old "//" searched the whole screen.
     keypad.find_element(xpath: ".//android.widget.Button[@text='#{digit}']").click
   end

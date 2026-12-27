@@ -15,8 +15,8 @@ Set `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) to the SDK folder and put `$ANDROID_H
 ## Step by step
 
 ```bash
-git clone https://github.com/logeshlodi/android_automation.git
-cd android_automation
+git clone https://github.com/logeshlodi/learn-appium-android-ruby.git
+cd learn-appium-android-ruby
 bundle install
 npm ci                              # Appium 4.1.0 + UiAutomator2 10.12.0 into node_modules
 npm run appium:doctor               # checks Java, Android SDK, adb
@@ -28,8 +28,8 @@ scripts/run-android-tests.sh        # starts Appium, runs the default profile, w
 Run one feature, one scenario or one tag (Appium must be running: `npm run appium` in another terminal):
 
 ```bash
-bundle exec cucumber features/home_screen.feature
-bundle exec cucumber features/home_screen.feature:8
+bundle exec cucumber features/07_home_screen.feature
+bundle exec cucumber features/07_home_screen.feature:8
 bundle exec cucumber --tags "@home_screen and not @wip"
 bundle exec cucumber -p gestures
 ```

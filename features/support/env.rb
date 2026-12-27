@@ -6,12 +6,12 @@ require 'appium_lib'
 require 'fileutils'
 require 'rspec/expectations'
 require 'pry' if ENV['DEBUG'] # DEBUG=1 bundle exec cucumber ... then use binding.pry while debugging
-require_relative '../../lib/android_automation'
+require_relative '../../lib/appium_android'
 
 World(RSpec::Matchers)
 
 # Creates $driver (global_driver = true). No connection is made until $driver.start_driver.
-Appium::Driver.new(AndroidAutomation::AppiumConfig.options, true)
+Appium::Driver.new(AppiumAndroid::AppiumConfig.options, true)
 
 # Makes $driver methods (find_element, text, exists, ...) callable directly inside step definitions.
 # Simple for learning; the trade-off is that every Ruby object gets these methods. The screen objects
@@ -40,11 +40,11 @@ end
 # Stops when the screen no longer changes, which means the end of the list was reached.
 def find_in_list(value)
   core = $driver.driver
-  3.times { AndroidAutomation::Gestures.swipe(core, from: [0.5, 0.2], to: [0.5, 0.8]) }
+  3.times { AppiumAndroid::Gestures.swipe(core, from: [0.5, 0.2], to: [0.5, 0.8]) }
   current_screen = get_source
   previous_screen = ''
   until exists { text(value) } || current_screen == previous_screen
-    AndroidAutomation::Gestures.swipe(core, from: [0.5, 0.8], to: [0.5, 0.4], duration: 1.0)
+    AppiumAndroid::Gestures.swipe(core, from: [0.5, 0.8], to: [0.5, 0.4], duration: 1.0)
     previous_screen = current_screen
     current_screen = get_source
   end

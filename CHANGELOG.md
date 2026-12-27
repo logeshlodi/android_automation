@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Shared naming convention across the learning repos: `lib/android_automation(.rb)` -> `lib/appium_android(.rb)` and module `AndroidAutomation` -> `AppiumAndroid` (requires, specs, steps and support files updated)
+- Top-level features numbered after the learning path: `06_main_menu.feature`, `07_home_screen.feature`, `08_gestures.feature`, `09_custom_conversions.feature`
+- Docs file names are lowercase kebab-case (`docs/learning-roadmap.md`, `docs/framework-design.md`, ...); npm package name `learn-appium-android-ruby`
+- Same scenarios, steps, tags and assertions; CI runs the same tests
 - The search scenario (tagged `@wip`, never run) now runs in CI: "press return button on soft keyboard" sends the keyboard's Search action (`mobile: performEditorAction`) instead of KEYCODE_ENTER, which closed the search without opening the conversion
 
 ## 2.0.0 (2026-12)

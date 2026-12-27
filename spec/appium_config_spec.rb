@@ -2,7 +2,7 @@
 
 require_relative 'spec_helper'
 
-RSpec.describe AndroidAutomation::AppiumConfig do
+RSpec.describe AppiumAndroid::AppiumConfig do
   describe '.capabilities' do
     it 'uses W3C capabilities with the appium: prefix and the bundled app by default' do
       caps = described_class.capabilities({})

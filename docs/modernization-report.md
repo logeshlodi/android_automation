@@ -44,8 +44,8 @@ Validation: every scenario passes on an Android 14 emulator in CI (33 of 33 scen
 | `features/step_definitions/guestures_steps.rb` | typo in name, diagonal swipe | renamed `gestures_steps.rb`, W3C swipe | | file name |
 | `features/step_definitions/main_menu_steps.rb` | side-menu check matched the toolbar title | checks a menu row | the check could not fail | no |
 | `features/step_definitions/custom_conversions_steps.rb` | regex for plain strings, no assertion at the end | Cucumber Expressions, `expect` | | no |
-| `features/home_screen.feature` | `Inch1`/`Link1` typos, misleading scenario title | fixed | scenarios failed for the wrong reason | no |
-| `features/custom_conversions.feature` | "converions" typo, no final newline | fixed | | no |
+| `features/07_home_screen.feature` | `Inch1`/`Link1` typos, misleading scenario title | fixed | scenarios failed for the wrong reason | no |
+| `features/09_custom_conversions.feature` | "converions" typo, no final newline | fixed | | no |
 | `cucumber.yml` | removed tag syntax, report in repo root | tag expressions, `reports/`, `ci` and `learning` profiles | | profile output path |
 | `.idea/`, `report.html`, `screenshots/` | personal IDE files, 1.4 MB generated report, old failure shots | removed (one image kept in `docs/images`) | generated output does not belong in git | no |
 | `README.md` | two lines | full guide | | no |
