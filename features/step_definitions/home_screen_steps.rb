@@ -52,7 +52,10 @@ Then('I press on search icon') do
 end
 
 Then('I type {string} in search field') do |search_text|
-  find_element(id: 'search_src_text').send_keys(search_text)
+  find_element(id: 'search_src_text').click
+  # Key presses, like a user on the keyboard. send_keys on the element sets the whole text at once,
+  # and the search list did not appear for that on the emulator.
+  $driver.driver.action.send_keys(search_text).perform
 end
 
 Then('I pick {string} from the search results') do |name|
@@ -60,8 +63,13 @@ Then('I pick {string} from the search results') do |name|
   # "press return button on soft keyboard" step) closed the search without opening one, so tap the
   # matching row; the search box itself also shows the text, so it is left out of the locator.
   row = nil
-  Selenium::WebDriver::Wait.new(timeout: 10, interval: 0.5, message: "no search result \"#{name}\"").until do
-    row = find_elements(xpath: "//*[@text='#{name}' and not(contains(@resource-id, 'search_src_text'))]").first
+  begin
+    Selenium::WebDriver::Wait.new(timeout: 10, interval: 0.5, message: "no search result \"#{name}\"").until do
+      row = find_elements(xpath: "//*[@text='#{name}' and not(contains(@resource-id, 'search_src_text'))]").first
+    end
+  rescue Selenium::WebDriver::Error::TimeoutError
+    log(AndroidAutomation::PageSummary.lines(get_source, limit: 400).last(60).join("\n")) if ENV['CI']
+    raise
   end
   row.click
 end
