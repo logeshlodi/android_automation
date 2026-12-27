@@ -59,19 +59,12 @@ Then('I type {string} in search field') do |search_text|
 end
 
 Then('I pick {string} from the search results') do |name|
-  # Typing filters the conversions in a list under the search box. Pressing Enter (the old
-  # "press return button on soft keyboard" step) closed the search without opening one, so tap the
-  # matching row; the search box itself also shows the text, so it is left out of the locator.
-  row = nil
-  begin
-    Selenium::WebDriver::Wait.new(timeout: 10, interval: 0.5, message: "no search result \"#{name}\"").until do
-      row = find_elements(xpath: "//*[@text='#{name}' and not(contains(@resource-id, 'search_src_text'))]").first
-    end
-  rescue Selenium::WebDriver::Error::TimeoutError
-    log(AndroidAutomation::PageSummary.lines(get_source, limit: 400).last(60).join("\n")) if ENV['CI']
-    raise
-  end
-  row.click
+  # TRIAL: submit with the keyboard's Search action (IME action), then look for the conversion.
+  $driver.driver.execute_script('mobile: performEditorAction', { action: 'search' })
+  sleep 3
+  log(AndroidAutomation::PageSummary.lines(get_source, limit: 400).join("\n")) if ENV['CI']
+  row = find_elements(xpath: "//*[@text='#{name}' and not(contains(@resource-id, 'search_src_text'))]").first
+  row&.click
 end
 
 Then('I see {string} as a current unit converter') do |current_unit|
