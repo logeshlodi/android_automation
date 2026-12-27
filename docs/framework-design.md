@@ -8,7 +8,7 @@ features/learning/*.feature   learning path, one topic per file
 features/step_definitions/    Ruby code for each Gherkin step
 features/support/env.rb       loads libraries, creates $driver, shared helpers
 features/support/hooks.rb     session per scenario, pop-up handling, failure screenshot + page source
-lib/android_automation/       plain Ruby, no Cucumber: config, gestures, locators, screen objects
+lib/appium_android/           plain Ruby, no Cucumber: config, gestures, locators, screen objects
 spec/                         RSpec unit tests for lib/ (no phone needed)
 cucumber.yml                  profiles: tag selections and report formats
 scripts/run-android-tests.sh  start Appium, wait for it, run a profile

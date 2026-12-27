@@ -2,7 +2,7 @@
 
 require_relative 'spec_helper'
 
-RSpec.describe AndroidAutomation::Gestures do
+RSpec.describe AppiumAndroid::Gestures do
   let(:size) { Struct.new(:width, :height).new(1080, 2400) }
 
   describe '.to_point' do

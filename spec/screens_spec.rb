@@ -38,7 +38,7 @@ class FakeDriver
   end
 end
 
-RSpec.describe AndroidAutomation::Screens::HomeScreen do
+RSpec.describe AppiumAndroid::Screens::HomeScreen do
   let(:keys) { %w[1 2].to_h { |k| [{ xpath: ".//android.widget.Button[@text='#{k}']" }, FakeElement.new(text: k)] } }
   let(:keypad) { FakeElement.new(children: keys) }
   let(:switch) { FakeElement.new }
@@ -75,19 +75,19 @@ RSpec.describe AndroidAutomation::Screens::HomeScreen do
     menu_icon = FakeElement.new
     driver = FakeDriver.new({ accessibility_id: 'Open navigation drawer' } => menu_icon)
 
-    expect(described_class.new(driver).open_menu).to be_a(AndroidAutomation::Screens::MenuDrawer)
+    expect(described_class.new(driver).open_menu).to be_a(AppiumAndroid::Screens::MenuDrawer)
     expect(menu_icon.clicks).to eq(1)
   end
 end
 
-RSpec.describe AndroidAutomation::Screens::MenuDrawer do
+RSpec.describe AppiumAndroid::Screens::MenuDrawer do
   it 'scrolls to the item and returns the screen it leads to' do
     history_row = FakeElement.new
     scroll = { uiautomator: 'new UiScrollable(new UiSelector().scrollable(true))' \
                             '.scrollIntoView(new UiSelector().text("History"))' }
     driver = FakeDriver.new(scroll => history_row)
 
-    expect(described_class.new(driver).open('History')).to be_a(AndroidAutomation::Screens::HistoryScreen)
+    expect(described_class.new(driver).open('History')).to be_a(AppiumAndroid::Screens::HistoryScreen)
     expect(history_row.clicks).to eq(1)
   end
 end

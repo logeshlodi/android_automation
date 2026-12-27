@@ -28,8 +28,8 @@ scripts/run-android-tests.sh        # starts Appium, runs the default profile, w
 Run one feature, one scenario or one tag (Appium must be running: `npm run appium` in another terminal):
 
 ```bash
-bundle exec cucumber features/home_screen.feature
-bundle exec cucumber features/home_screen.feature:8
+bundle exec cucumber features/07_home_screen.feature
+bundle exec cucumber features/07_home_screen.feature:8
 bundle exec cucumber --tags "@home_screen and not @wip"
 bundle exec cucumber -p gestures
 ```

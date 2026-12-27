@@ -2,7 +2,7 @@
 
 require_relative 'spec_helper'
 
-RSpec.describe AndroidAutomation::PageSummary do
+RSpec.describe AppiumAndroid::PageSummary do
   let(:xml) do
     <<~XML
       <hierarchy>

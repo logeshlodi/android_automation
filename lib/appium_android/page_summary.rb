@@ -2,7 +2,7 @@
 
 require 'nokogiri'
 
-module AndroidAutomation
+module AppiumAndroid
   # Turns the page source (UiAutomator's XML tree, often 50 KB or more) into one short line per
   # element that has a text, a content-description or a resource id. Much easier to read in a CI
   # log than the raw XML when you need to know what was really on screen.

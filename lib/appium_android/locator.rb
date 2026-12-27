@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AndroidAutomation
+module AppiumAndroid
   # Turns the strategy names used in feature files into the keys find_element expects.
   module Locator
     STRATEGIES = {

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AndroidAutomation
+module AppiumAndroid
   # Builds the options hash that Appium::Driver.new expects.
   #
   # Why: the old env.rb hard-coded every capability. Reading them from environment variables

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AndroidAutomation
+module AppiumAndroid
   # Touch gestures built on W3C Actions.
   #
   # Why: Appium::TouchAction (the old JSONWP "touch/perform" API) was removed in Appium 2 and in
@@ -32,8 +32,10 @@ module AndroidAutomation
     # Converts a [x_ratio, y_ratio] pair into pixel coordinates that stay on the screen.
     def to_point(size, ratio)
       x_ratio, y_ratio = ratio
-      [x_ratio, y_ratio].each do |r|
-        raise ArgumentError, "ratio #{r.inspect} must be between 0.0 and 1.0" unless r.is_a?(Numeric) && r.between?(0.0, 1.0)
+      [x_ratio, y_ratio].each do |axis_ratio|
+        unless axis_ratio.is_a?(Numeric) && axis_ratio.between?(0.0, 1.0)
+          raise ArgumentError, "ratio #{axis_ratio.inspect} must be between 0.0 and 1.0"
+        end
       end
 
       [(size.width * x_ratio).round.clamp(0, size.width - 1),

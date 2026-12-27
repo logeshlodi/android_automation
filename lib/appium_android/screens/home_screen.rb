@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module AndroidAutomation
+module AppiumAndroid
   module Screens
     # The converter screen the app opens on (default: Length, Foot to Centimeter).
     class HomeScreen < BaseScreen

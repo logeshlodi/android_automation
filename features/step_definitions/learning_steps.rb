@@ -4,12 +4,12 @@
 # except where the point of the feature is the locator itself.
 
 def home_screen
-  AndroidAutomation::Screens::HomeScreen.new($driver)
+  AppiumAndroid::Screens::HomeScreen.new($driver)
 end
 
 # 01 Locator strategies
 Then(/^I can find the (.+) by (id|accessibility id|xpath|uiautomator|class name) "(.*)"$/) do |element, strategy, value|
-  found = find_elements(**AndroidAutomation::Locator.build(strategy, value))
+  found = find_elements(**AppiumAndroid::Locator.build(strategy, value))
   expect(found).not_to be_empty, "no #{element} found by #{strategy} #{value.inspect}"
 end
 
@@ -77,8 +77,8 @@ end
 
 # Clears the input by restarting the app activity; the keypad's clear key has no stable id.
 def restart_with_clear_input
-  $driver.driver.terminate_app(AndroidAutomation::AppiumConfig::APP_PACKAGE)
-  $driver.driver.activate_app(AndroidAutomation::AppiumConfig::APP_PACKAGE)
+  $driver.driver.terminate_app(AppiumAndroid::AppiumConfig::APP_PACKAGE)
+  $driver.driver.activate_app(AppiumAndroid::AppiumConfig::APP_PACKAGE)
   expect(home_screen).to be_loaded
 end
 
@@ -92,7 +92,7 @@ When('I send the app to the background for {int} seconds') do |seconds|
 end
 
 Then('the app is in the foreground') do
-  state = $driver.driver.app_state(AndroidAutomation::AppiumConfig::APP_PACKAGE)
+  state = $driver.driver.app_state(AppiumAndroid::AppiumConfig::APP_PACKAGE)
   expect(state).to eq(:running_in_foreground)
 end
 
