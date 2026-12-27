@@ -33,11 +33,12 @@ Feature: Test for Home screen functionality
     When I press on Menu icon
     Then I press on Favorite conversions
     And I verify "Length" added to Favorite conversions list
-  # Was tagged @wip and never ran in CI; now part of every run (Dec 2026 survey).
+  # Was tagged @wip and never ran in CI. On the emulator, Enter closed the search without opening
+  # a conversion, so the scenario now taps the matching search result, as a user would.
   Scenario: User able to search by existing Conversion type
     Then I press on search icon
     Then I type "Temperature" in search field
-    And I press return button on soft keyboard
+    And I pick "Temperature" from the search results
     Then I see "Temperature" as a current unit converter
     Then Left Unit picker value should be "Celsius"
     And Right Unit picker value should be "Fahrenheit"

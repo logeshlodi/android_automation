@@ -55,9 +55,15 @@ Then('I type {string} in search field') do |search_text|
   find_element(id: 'search_src_text').send_keys(search_text)
 end
 
-Then('I press return button on soft keyboard') do
-  # Android KEYCODE_ENTER (66). Tapping the corner of the screen depended on the keyboard layout.
-  $driver.driver.press_keycode(66)
+Then('I pick {string} from the search results') do |name|
+  # Typing filters the conversions in a list under the search box. Pressing Enter (the old
+  # "press return button on soft keyboard" step) closed the search without opening one, so tap the
+  # matching row; the search box itself also shows the text, so it is left out of the locator.
+  row = nil
+  Selenium::WebDriver::Wait.new(timeout: 10, interval: 0.5, message: "no search result \"#{name}\"").until do
+    row = find_elements(xpath: "//*[@text='#{name}' and not(contains(@resource-id, 'search_src_text'))]").first
+  end
+  row.click
 end
 
 Then('I see {string} as a current unit converter') do |current_unit|
