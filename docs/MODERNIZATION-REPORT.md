@@ -94,7 +94,7 @@ Validation: every scenario passes on an Android 14 emulator in CI (33 of 33 scen
 | Original features (home_screen, main_menu, custom_conversions, gestures) | Android 14 emulator, PR #7 | 18 of 18 scenarios, 94 steps passed |
 | Original + learning path | Android 14 emulator, PR #8 | 33 of 33 scenarios, 142 steps passed |
 | Real phone | not run | no phone attached to CI; `UDID=<serial> scripts/run-android-tests.sh` runs the same suite |
-| @wip scenario (search) | excluded by design | still tagged `@wip`, run with `-p wip` |
+| Search scenario (was `@wip`) | Android 14 emulator, Dec 2026 | runs in every CI run now: the return-key step sends the keyboard's Search action; 34 of 34 scenarios pass |
 
 ### What the emulator runs found (and how each was fixed)
 

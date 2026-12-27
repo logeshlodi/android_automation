@@ -52,19 +52,14 @@ Then('I press on search icon') do
 end
 
 Then('I type {string} in search field') do |search_text|
-  find_element(id: 'search_src_text').click
-  # Key presses, like a user on the keyboard. send_keys on the element sets the whole text at once,
-  # and the search list did not appear for that on the emulator.
-  $driver.driver.action.send_keys(search_text).perform
+  find_element(id: 'search_src_text').send_keys(search_text)
 end
 
-Then('I pick {string} from the search results') do |name|
-  # TRIAL: submit with the keyboard's Search action (IME action), then look for the conversion.
+Then('I press return button on soft keyboard') do
+  # The keyboard's Search action (an IME editor action), which is what the return key sends in a
+  # search box. The old KEYCODE_ENTER (66) only closed the search on the Android 14 emulator, without
+  # opening the conversion, so the scenario failed. (Changed Dec 2026.)
   $driver.driver.execute_script('mobile: performEditorAction', { action: 'search' })
-  sleep 3
-  log(AndroidAutomation::PageSummary.lines(get_source, limit: 400).join("\n")) if ENV['CI']
-  row = find_elements(xpath: "//*[@text='#{name}' and not(contains(@resource-id, 'search_src_text'))]").first
-  row&.click
 end
 
 Then('I see {string} as a current unit converter') do |current_unit|
