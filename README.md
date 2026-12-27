@@ -1,6 +1,6 @@
-# android_automation
+# learn-appium-android-ruby
 
-[![CI](https://github.com/logeshlodi/android_automation/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/android_automation/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/learn-appium-android-ruby/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/learn-appium-android-ruby/actions/workflows/ci.yml)
 ![Ruby](https://img.shields.io/badge/Ruby-3.3%2B-red)
 ![Appium](https://img.shields.io/badge/Appium-4.1-purple)
 ![Cucumber](https://img.shields.io/badge/Cucumber-12-green)
