@@ -89,7 +89,11 @@ end
 
 When('I pick {string} from the {string} spinner') do |value, short_id|
   demos.by_id(short_id).click
-  $driver.find_element(uiautomator: AppiumAndroid::Screens::ApiDemosScreen.scroll_to(value)).click
+  # The choices open in a short pop-up list, so find the row by its text (the implicit wait covers the
+  # pop-up opening). Dec 2026: UiScrollable now and then took the screen behind the pop-up as "the first
+  # scrollable" and missed the row.
+  escaped = AppiumAndroid::Screens::ApiDemosScreen.escape(value)
+  $driver.find_element(uiautomator: "new UiSelector().text(\"#{escaped}\")").click
 end
 
 Then('the {string} spinner shows {string}') do |short_id, value|
