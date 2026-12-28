@@ -152,13 +152,17 @@ end
 
 # ---- context switching ----
 
+# The app's own WebView. Dec 2026: CI also listed WEBVIEW_com.google.android.gms (Play services), which
+# chromedriver cannot attach to, so pick the context named after ApiDemos' package.
 def webview_context
-  core.available_contexts.find { |name| name.start_with?('WEBVIEW') }
+  own = "WEBVIEW_#{AppiumAndroid::Screens::ApiDemosScreen::PACKAGE}"
+  core.available_contexts.find { |name| name == own }
 end
 
 Then('the app offers a WEBVIEW context') do
   context = nil
-  Selenium::WebDriver::Wait.new(timeout: 15, message: 'no WEBVIEW context appeared').until { context = webview_context }
+  Selenium::WebDriver::Wait.new(timeout: 30, message: 'no WebView context for ApiDemos appeared')
+                           .until { context = webview_context }
   log("Contexts: #{core.available_contexts.join(', ')}")
   expect(context).to start_with('WEBVIEW')
 end
