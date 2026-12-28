@@ -3,6 +3,9 @@ reports/
 screenshots/
 *.log
 
+# Downloaded test apps (scripts/get-apidemos.sh)
+features/support/apps/
+
 # Dependencies
 node_modules/
 vendor/bundle/

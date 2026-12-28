@@ -10,9 +10,16 @@ end
 
 # A fresh session per scenario: UiAutomator2 clears app data on start (noReset defaults to false),
 # so favourites and history from one scenario never leak into the next (test isolation).
-Before do
+Before('not @apidemos') do
   $driver.start_driver
   dismiss_system_dialogs
+end
+
+# features/learning/07 runs on Appium's ApiDemos app instead of the converter.
+Before('@apidemos') do
+  $driver = APIDEMOS_DRIVER
+  $driver.start_driver
+  dismiss_system_dialogs(ready: { accessibility_id: 'Views' })
 end
 
 After do |scenario|
@@ -32,4 +39,5 @@ After do |scenario|
   end
 ensure
   $driver.driver_quit
+  $driver = CONVERTER_DRIVER # back to the converter after an @apidemos scenario
 end
