@@ -12,6 +12,11 @@ World(RSpec::Matchers)
 
 # Creates $driver (global_driver = true). No connection is made until $driver.start_driver.
 Appium::Driver.new(AppiumAndroid::AppiumConfig.options, true)
+CONVERTER_DRIVER = $driver
+
+# A second driver for Appium's ApiDemos app (features/learning/07, tag @apidemos). It is not global:
+# hooks.rb puts it in $driver for those scenarios only, then puts the converter's driver back.
+APIDEMOS_DRIVER = Appium::Driver.new(AppiumAndroid::AppiumConfig.options(ENV, app: :apidemos), false)
 
 # Makes $driver methods (find_element, text, exists, ...) callable directly inside step definitions.
 # Simple for learning; the trade-off is that every Ruby object gets these methods. The screen objects
@@ -25,12 +30,13 @@ Appium.promote_appium_methods Object
 #   android:id/aerr_wait "Wait" on "<some app> isn't responding", which slow CI emulators show now and then
 SYSTEM_DIALOG_BUTTONS = %w[android:id/button1 android:id/aerr_wait].freeze
 
-def dismiss_system_dialogs(timeout: 20)
+# @param ready [Hash] a locator that is on the app's first screen (the converter's search button by default)
+def dismiss_system_dialogs(timeout: 20, ready: { id: 'action_search' })
   $driver.no_wait # find_elements returns at once instead of waiting the implicit wait
   Selenium::WebDriver::Wait.new(timeout: timeout, interval: 0.5,
                                 message: 'the app did not appear (still covered by a system dialog?)').until do
     SYSTEM_DIALOG_BUTTONS.each { |id| $driver.find_elements(id: id).first&.click }
-    $driver.find_elements(id: 'action_search').any?
+    $driver.find_elements(**ready).any?
   end
 ensure
   $driver.set_implicit_wait($driver.default_wait)

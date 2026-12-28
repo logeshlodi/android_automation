@@ -1,0 +1,45 @@
+# frozen_string_literal: true
+
+require_relative 'spec_helper'
+
+RSpec.describe AppiumAndroid::Screens::ApiDemosScreen do
+  describe '.scroll_to' do
+    it 'builds a UiScrollable that scrolls until the row text shows' do
+      expect(described_class.scroll_to('Drag and Drop')).to eq(
+        'new UiScrollable(new UiSelector().scrollable(true)).setMaxSearchSwipes(20)' \
+        '.scrollIntoView(new UiSelector().text("Drag and Drop"))'
+      )
+    end
+
+    it 'escapes quotes so the Java expression stays valid' do
+      expect(described_class.scroll_to('Say "hi"')).to end_with('.text("Say \\"hi\\""))')
+    end
+
+    it 'refuses an empty text' do
+      expect { described_class.scroll_to(' ') }.to raise_error(ArgumentError)
+    end
+  end
+
+  describe '#by_id' do
+    it 'adds the ApiDemos package to a short id' do
+      driver = double('driver')
+      allow(driver).to receive(:find_element).with(id: 'io.appium.android.apis:id/check1').and_return(:checkbox)
+
+      expect(described_class.new(driver).by_id('check1')).to eq(:checkbox)
+    end
+  end
+
+  describe '#open' do
+    it 'scrolls to and taps each label in order' do
+      driver = double('driver')
+      rows = %w[Views Controls].to_h { |label| [label, double(label, click: nil)] }
+      allow(driver).to receive(:find_element) do |uiautomator:|
+        rows.find { |label, _| uiautomator.include?("\"#{label}\"") }.last
+      end
+
+      described_class.new(driver).open('Views', 'Controls')
+
+      expect(rows.values).to all(have_received(:click))
+    end
+  end
+end

@@ -9,7 +9,12 @@ PROFILE="${1:-default}"
 APPIUM_URL="${APPIUM_SERVER_URL:-http://127.0.0.1:4723}"
 mkdir -p reports
 
-npx appium --log-timestamp --log-no-colors >reports/appium.log 2>&1 &
+# features/learning/07 needs Appium's ApiDemos app; this downloads it once and checks its checksum.
+"$(dirname "$0")/get-apidemos.sh"
+
+# chromedriver_autodownload lets UiAutomator2 fetch the chromedriver that matches the device's WebView,
+# for the context-switching scenario. It is an "insecure" feature, so it must be allowed by name.
+npx appium --log-timestamp --log-no-colors --allow-insecure "uiautomator2:chromedriver_autodownload" >reports/appium.log 2>&1 &
 APPIUM_PID=$!
 trap 'kill "$APPIUM_PID" 2>/dev/null || true' EXIT
 
