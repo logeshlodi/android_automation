@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Learning path 06, `features/learning/06_app_lifecycle_and_diagnostics.feature` (`@learning @lifecycle`): terminate and activate the app with `app_state` checks, `mobile: deviceInfo`, the notification shade, a screenshot and page source saved as evidence, and a long press. New `Gestures.long_press` (W3C Actions) with unit tests. Topics follow the bookmarked amuthansakthivel/AppiumTraining and MobileAutomationFrameworkJava8; the code is new.
 - Shared naming convention across the learning repos: `lib/android_automation(.rb)` -> `lib/appium_android(.rb)` and module `AndroidAutomation` -> `AppiumAndroid` (requires, specs, steps and support files updated)
 - Top-level features numbered after the learning path: `06_main_menu.feature`, `07_home_screen.feature`, `08_gestures.feature`, `09_custom_conversions.feature`
 - Docs file names are lowercase kebab-case (`docs/learning-roadmap.md`, `docs/framework-design.md`, ...); npm package name `learn-appium-android-ruby`

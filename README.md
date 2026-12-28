@@ -39,7 +39,7 @@ App under test: "Unit Converter" (`com.ba.universalconverter` 1.9), bundled at `
 
 ```
 features/                 original features 06-09: main_menu, home_screen, gestures, custom_conversions
-features/learning/        learning path 01-05: locators, waits, screen objects, data tables, device actions
+features/learning/        learning path 01-06: locators, waits, screen objects, data tables, device actions, app lifecycle
 features/step_definitions/
 features/support/         env.rb (driver, helpers), hooks.rb (session, pop-ups, screenshots), the APK
 lib/appium_android/       AppiumConfig, Gestures, Locator, screens/ (screen objects)

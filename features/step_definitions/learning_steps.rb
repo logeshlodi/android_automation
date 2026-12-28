@@ -99,3 +99,65 @@ end
 When('I press the Back button') do
   $driver.driver.back
 end
+
+# 06 App lifecycle and diagnostics
+When('I terminate the app') do
+  expect($driver.driver.terminate_app(AppiumAndroid::AppiumConfig::APP_PACKAGE)).to be(true)
+end
+
+Then('the app is not running') do
+  state = $driver.driver.app_state(AppiumAndroid::AppiumConfig::APP_PACKAGE)
+  expect(state).to eq(:not_running)
+end
+
+When('I activate the app') do
+  $driver.driver.activate_app(AppiumAndroid::AppiumConfig::APP_PACKAGE)
+end
+
+Then('the device reports Android API level {int} or newer') do |level|
+  # "mobile: deviceInfo" is a UiAutomator2 extension command: one call, many facts about the phone.
+  info = $driver.driver.execute_script('mobile: deviceInfo')
+  expect(Integer(info['apiVersion'])).to be >= level
+  log("Device: #{info['manufacturer']} #{info['model']}, Android #{info['platformVersion']} (API #{info['apiVersion']})")
+end
+
+Then('the device reports a screen size') do
+  size = $driver.driver.window_size
+  expect([size.width, size.height]).to all(be_positive)
+end
+
+When('I open the notification shade') do
+  $driver.driver.open_notifications
+  sleep 1 # the shade animates in; a fixed pause is fine here because nothing is read from it
+end
+
+When('I save a screenshot and the page source') do
+  FileUtils.mkdir_p(SCREENSHOT_DIR)
+  @screenshot = File.join(SCREENSHOT_DIR, 'evidence.png')
+  $driver.screenshot(@screenshot)
+  @source = $driver.get_source
+  attach(@screenshot, 'image/png')
+end
+
+Then('the screenshot is a PNG image') do
+  expect(File.binread(@screenshot, 8)).to eq("\x89PNG\r\n\x1A\n".b)
+end
+
+Then('the page source lists the app package') do
+  expect(@source).to include(AppiumAndroid::AppiumConfig::APP_PACKAGE)
+end
+
+When('I long press the middle of the screen') do
+  AppiumAndroid::Gestures.long_press($driver.driver, at: [0.5, 0.5], hold: 1.0)
+end
+
+When('I press the Back button if a pop-up opened') do
+  # A long press may open a context menu or nothing at all, depending on what is under the finger.
+  $driver.driver.back unless converter_visible?
+end
+
+def converter_visible?
+  home_screen.loaded?
+rescue Selenium::WebDriver::Error::NoSuchElementError
+  false
+end
