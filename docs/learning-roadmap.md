@@ -20,6 +20,7 @@ Steps 1 to 3 need no phone; from step 4 on you need an emulator or a phone (see 
 | 13 | Screen Object Model, fluent interface | `lib/appium_android/screens/`, `03_screen_objects.feature` | `bundle exec cucumber --tags @screen_objects` |
 | 14 | Data tables | `04_data_tables.feature` | `bundle exec cucumber --tags @data_tables` |
 | 15 | Device actions: rotate, background, Back | `05_device_actions.feature` | `bundle exec cucumber --tags @device` |
+| 15b | App lifecycle and diagnostics: terminate, activate, app state, device info, notifications, screenshot and page source, long press | `06_app_lifecycle_and_diagnostics.feature`, `Gestures.long_press` | `bundle exec cucumber --tags @lifecycle` |
 | 16 | Tags and profiles | `cucumber.yml` | `bundle exec cucumber -p any` |
 | 17 | Reports | `reports/report.html`, `reports/junit/` | open the HTML report |
 | 18 | CI on an emulator | `.github/workflows/ci.yml`, `scripts/run-android-tests.sh` | push a branch |

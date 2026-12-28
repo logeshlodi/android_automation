@@ -29,6 +29,22 @@ module AppiumAndroid
             .perform
     end
 
+    # Presses and holds one point: the gesture behind context menus, drag handles and "copy" pop-ups.
+    #
+    # @param at [Array(Float, Float)] the point as [x_ratio, y_ratio]
+    # @param hold [Float] seconds to keep the finger down; Android treats about 0.5 s and more as a long press
+    def long_press(driver, at:, hold: 1.0)
+      raise ArgumentError, "hold #{hold.inspect} must be at least 0.5 seconds" unless hold.is_a?(Numeric) && hold >= 0.5
+
+      x, y = to_point(driver.window_size, at)
+      driver.action
+            .move_to_location(x, y, duration: 0)
+            .pointer_down(:left)
+            .pause(duration: hold)
+            .pointer_up(:left)
+            .perform
+    end
+
     # Converts a [x_ratio, y_ratio] pair into pixel coordinates that stay on the screen.
     def to_point(size, ratio)
       x_ratio, y_ratio = ratio

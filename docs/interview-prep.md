@@ -32,6 +32,11 @@ Questions are grouped by topic and level. Short answers here; follow the links i
 - *Why use screen fractions?* Pixel coordinates break on other screen sizes.
 - *How do you scroll to an item in a long list?* Android: `UiScrollable(...).scrollIntoView(...)` via the `uiautomator` locator (one call). Portable: swipe and re-check until found or the screen stops changing (`find_in_list`).
 
+- *How do you long press?* The same W3C pointer: move, press, pause about a second, lift (`Gestures.long_press`). Android sees 0.5 s or more as a long press.
+- *How do you reset the app between tests without reinstalling?* `terminate_app` then `activate_app`, and `app_state` to check; or a new session with `noReset: false`, which clears app data (this repo's `Before` hook).
+- *How do you find out which device a test got?* `mobile: deviceInfo` (UiAutomator2): API level, model, manufacturer, in one call. Log it, so a failure on one model is easy to spot.
+- *What evidence do you keep from a failure?* A screenshot and the page source (the element tree as XML), attached to the report; `06_app_lifecycle_and_diagnostics.feature` saves both on purpose.
+
 ## 4. Cucumber and BDD
 
 - *Scenario Outline vs data table?* Outline repeats the scenario per row (new session each time, separate results). Data table passes rows to one step (one session, one result).
