@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `Jenkinsfile` with a profile and device choice, `docs/jenkins-and-ios.md`, adb commands in the setup guide, and `docs/topic-finder.md`. Topics follow the Udemy course "Mobile Automation Appium Cucumber for Android&iOS + Jenkins"; the text and code are new.
 - Learning path 06, `features/learning/06_app_lifecycle_and_diagnostics.feature` (`@learning @lifecycle`): terminate and activate the app with `app_state` checks, `mobile: deviceInfo`, the notification shade, a screenshot and page source saved as evidence, and a long press. New `Gestures.long_press` (W3C Actions) with unit tests. Topics follow the bookmarked amuthansakthivel/AppiumTraining and MobileAutomationFrameworkJava8; the code is new.
 - Shared naming convention across the learning repos: `lib/android_automation(.rb)` -> `lib/appium_android(.rb)` and module `AndroidAutomation` -> `AppiumAndroid` (requires, specs, steps and support files updated)
 - Top-level features numbered after the learning path: `06_main_menu.feature`, `07_home_screen.feature`, `08_gestures.feature`, `09_custom_conversions.feature`
