@@ -45,12 +45,13 @@ RSpec.describe AppiumAndroid::Screens::ApiDemosScreen do
     it 'taps again when the first tap only stopped the list' do
       driver = double('driver')
       row = double('Switches', click: nil)
-      allow(row).to receive(:displayed?).and_return(true, true, false)
       allow(driver).to receive(:find_element).and_return(row)
+      screen = described_class.new(driver)
+      allow(screen).to receive(:gone?).and_return(false, true)
 
-      described_class.new(driver).open('Switches')
+      screen.open('Switches')
 
-      expect(row).to have_received(:click).at_least(:twice)
+      expect(row).to have_received(:click).twice
     end
   end
 end
