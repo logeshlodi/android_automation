@@ -95,6 +95,8 @@ For `bundle exec cucumber`, start Appium first in another terminal: `npm run app
 ## Learning roadmap and interview preparation
 
 - [docs/learning-roadmap.md](docs/learning-roadmap.md): 20 steps in order, with files and commands
+- [docs/topic-finder.md](docs/topic-finder.md): every topic and where to find it
+- [docs/jenkins-and-ios.md](docs/jenkins-and-ios.md): run the suite from Jenkins, and what changes for iOS
 - [docs/framework-design.md](docs/framework-design.md): architecture, patterns, enterprise trade-offs, devices and clouds
 - [docs/interview-prep.md](docs/interview-prep.md): beginner to advanced questions, real scenarios, common mistakes
 - [docs/modernization-report.md](docs/modernization-report.md): what changed in the 2026 update and why

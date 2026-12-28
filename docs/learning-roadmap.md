@@ -24,7 +24,9 @@ Steps 1 to 3 need no phone; from step 4 on you need an emulator or a phone (see 
 | 16 | Tags and profiles | `cucumber.yml` | `bundle exec cucumber -p any` |
 | 17 | Reports | `reports/report.html`, `reports/junit/` | open the HTML report |
 | 18 | CI on an emulator | `.github/workflows/ci.yml`, `scripts/run-android-tests.sh` | push a branch |
+| 18b | The same pipeline in Jenkins | `Jenkinsfile`, [jenkins-and-ios.md](jenkins-and-ios.md) | a Pipeline job on an agent labelled `android` |
 | 19 | Real devices and device clouds | [framework-design.md](framework-design.md#running-elsewhere) | `UDID=<id> scripts/run-android-tests.sh` |
+| 19b | What changes for iOS | [jenkins-and-ios.md](jenkins-and-ios.md#what-changes-for-ios) | |
 | 20 | Interview preparation | [interview-prep.md](interview-prep.md) | |
 
 ## The three styles you will see
