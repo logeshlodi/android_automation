@@ -49,7 +49,7 @@ RSpec.describe AppiumAndroid::Screens::ApiDemosScreen do
   describe '#open' do
     it 'scrolls to and taps each label in order' do
       driver = double('driver')
-      rows = %w[Views Controls].to_h { |label| [label, double(label, click: nil)] }
+      rows = %w[Views Controls].to_h { |label| [label, double(label, click: nil, rect: [0, 0, 10, 10])] }
       allow(driver).to receive(:find_element) do |uiautomator:|
         rows.find { |label, _| uiautomator.include?("\"#{label}\"") }.last
       end
@@ -63,7 +63,7 @@ RSpec.describe AppiumAndroid::Screens::ApiDemosScreen do
 
     it 'taps again when the first tap only stopped the list' do
       driver = double('driver')
-      row = double('Switches', click: nil)
+      row = double('Switches', click: nil, rect: [0, 0, 10, 10])
       allow(driver).to receive(:find_element).and_return(row)
       screen = described_class.new(driver)
       allow(screen).to receive(:gone?).and_return(false, true)

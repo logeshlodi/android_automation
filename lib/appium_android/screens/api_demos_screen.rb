@@ -31,20 +31,29 @@ module AppiumAndroid
         self
       end
 
-      # Scrolls to a row and taps it until the screen changes. Dec 2026: on CI a tap that landed while
-      # the list was still settling after the scroll only stopped the list, so the test stayed on the
-      # Views menu ("Switches", "WebView"). If the row is still listed a moment later, find it again and
-      # tap again, up to three times. (A fresh lookup each time: UiAutomator2's old element can still
-      # report "displayed" after the screen has changed, and tapping it again would hit the next screen.)
+      # Scrolls to a row and taps it once the list has stopped moving. Dec 2026: on CI a tap straight
+      # after UiScrollable's scroll landed while the list was still settling, and so stopped the list or
+      # opened the row below ("System UI Visibility" instead of "Switches"). If the row is still listed a
+      # moment after the tap, tap again, up to three times, always on a fresh lookup of the row.
       def tap_row(label)
-        found = row(label)
+        row(label)
         3.times do
-          found.click
+          still_row(label).click
           return if gone?(label)
-
-          found = driver.find_element(uiautomator: self.class.list_row(label))
         end
         raise "tapping '#{label}' did not open it"
+      end
+
+      # The menu row once it holds still: the same position on two reads in a row.
+      def still_row(label, timeout: 5)
+        last = nil
+        Selenium::WebDriver::Wait.new(timeout: timeout, interval: 0.3).until do
+          found = driver.find_element(uiautomator: self.class.list_row(label))
+          rect = found.rect
+          settled = rect == last
+          last = rect
+          settled ? found : nil
+        end
       end
 
       # Scrolls to a row and returns it without tapping.
