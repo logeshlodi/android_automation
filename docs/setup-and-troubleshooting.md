@@ -41,6 +41,17 @@ Reports: `reports/report.html` (open in a browser; failure screenshots and the s
 - **RubyMine / IntelliJ with the Ruby plugin:** open the folder, set the Ruby SDK to your installed Ruby, right-click a feature or scenario to run it (the Cucumber plugin picks up `cucumber.yml`).
 - **VS Code:** install the Ruby LSP and Cucumber (Gherkin) extensions; run from the terminal.
 
+## Useful adb commands
+
+| I want to... | Command |
+|---|---|
+| see the connected phones | `adb devices` |
+| list the installed apps | `adb shell pm list packages` |
+| see which app and activity is open now (for `appPackage` and `appActivity`) | `adb shell dumpsys activity activities` and look for `ResumedActivity` |
+| find where an app's APK is, then copy it | `adb shell pm path <package>`, then `adb pull <that path>` |
+| clear an app's data | `adb shell pm clear <package>` |
+| read the phone's log | `adb logcat` |
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |
