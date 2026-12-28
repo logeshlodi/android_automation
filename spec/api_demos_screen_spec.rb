@@ -20,6 +20,23 @@ RSpec.describe AppiumAndroid::Screens::ApiDemosScreen do
     end
   end
 
+  describe '.list_row' do
+    it 'matches a menu row by its exact text without scrolling' do
+      expect(described_class.list_row('Switches'))
+        .to eq('new UiSelector().resourceId("android:id/text1").text("Switches")')
+    end
+  end
+
+  describe '#gone?' do
+    it 'is true once the row is no longer listed, and puts the implicit wait back' do
+      driver = double('driver', no_wait: nil, default_wait: 5, set_implicit_wait: nil)
+      allow(driver).to receive(:find_elements).and_return([:row], [])
+
+      expect(described_class.new(driver).gone?('Views', timeout: 2)).to be(true)
+      expect(driver).to have_received(:set_implicit_wait).with(5)
+    end
+  end
+
   describe '#by_id' do
     it 'adds the ApiDemos package to a short id' do
       driver = double('driver')
@@ -32,12 +49,14 @@ RSpec.describe AppiumAndroid::Screens::ApiDemosScreen do
   describe '#open' do
     it 'scrolls to and taps each label in order' do
       driver = double('driver')
-      rows = %w[Views Controls].to_h { |label| [label, double(label, click: nil, displayed?: false)] }
+      rows = %w[Views Controls].to_h { |label| [label, double(label, click: nil)] }
       allow(driver).to receive(:find_element) do |uiautomator:|
         rows.find { |label, _| uiautomator.include?("\"#{label}\"") }.last
       end
+      screen = described_class.new(driver)
+      allow(screen).to receive(:gone?).and_return(true)
 
-      described_class.new(driver).open('Views', 'Controls')
+      screen.open('Views', 'Controls')
 
       expect(rows.values).to all(have_received(:click))
     end
