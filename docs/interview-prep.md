@@ -2,6 +2,41 @@
 
 Questions are grouped by topic and level. Short answers here; follow the links in "References" to go deeper.
 
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my Appium practice repo for Android, written in Ruby with Cucumber. I started it in 2022 and modernized it in December 2026. It is a learning repo, not an app I test at work. The app under test is a third-party Unit Converter APK bundled in `features/support/`. The stack is Ruby 3.3 or later (CI uses 4.0), Cucumber 12, appium_lib 17 on selenium-webdriver 4.55, and the Appium 4.1.0 server with the UiAutomator2 10.12.0 driver, both pinned in `package.json`. Feature files sit in `features/`, with a numbered learning path in `features/learning/`. Framework code sits in `lib/appium_android/`: `AppiumConfig`, `Gestures`, `Locator` and screen objects. `spec/` holds RSpec unit tests that need no device. `bundle exec rake` runs RuboCop, RSpec and a Cucumber dry run that checks every step has a definition. On GitHub Actions a second job starts an Android 14 emulator, installs Appium from the lock file and runs every scenario. It shows that I can make mobile tests reproducible in CI, not only on my own phone."
+
+**Design choices and why**
+
+- **Settings from environment variables** (`AppiumConfig`): one code base for a laptop, CI, a real phone (`UDID`) or another build (`APP_PATH`), and no secrets in Git.
+- **Screen objects that take the driver** (`lib/appium_android/screens/`): locators live in one place and screens can be unit tested with a fake driver. The older steps still use appium_lib's global `$driver`, kept so the original scenarios read the same.
+- **W3C Actions for gestures** (`Gestures`): Appium 2 and later removed TouchAction, so swipes and the long press are built from W3C pointer actions and unit tested in `spec/gestures_spec.rb`.
+- **Pinned server and driver** (`package.json`, `package-lock.json`): CI installs the exact Appium and UiAutomator2 versions, so a new release cannot change a run without a pull request.
+- **One retry only in the `ci` profile** (`cucumber.yml`): emulators are noisier than phones. The trade-off is that a retry can hide a growing flake, so the flaky list is read even when green.
+
+**One problem I solved**
+
+- **Situation:** the search scenario was tagged `@wip` and never ran. Pressing Enter closed the search instead of opening the conversion.
+- **Task:** make the scenario run in every CI build without changing what it checks.
+- **Action:** the "press return button on soft keyboard" step now sends the keyboard's Search action with `mobile: performEditorAction` instead of `KEYCODE_ENTER`.
+- **Result:** the modernization report records 34 of 34 scenarios passing on the Android 14 emulator, with the search scenario included.
+
+**Follow-up questions to expect**
+
+- *How do you handle a system pop-up you did not expect?* A start hook taps OK on Android 14's "built for an older version of Android" dialog (`features/support/hooks.rb`, with the helper in `env.rb`).
+- *How do you know every step has code behind it?* `cucumber --dry-run` runs in `bundle exec rake` and in the CI checks job.
+- *Why did swipes fail on the emulator at first?* Under gesture navigation an edge swipe is the system Back gesture, so CI turns on 3-button navigation for the emulator only.
+- *What do you get when a scenario fails?* A screenshot and the page source attached to the report (`hooks.rb`).
+- *How would you run on a real phone?* `UDID=<serial> scripts/run-android-tests.sh` runs the same suite.
+
+**If they ask what you would improve**
+
+- Replace the third-party APK with an app built from source or one with an open licence, and add an iOS track.
+- Parallel emulators and a device-cloud profile.
+- Allure reports and AVD snapshot caching in CI.
+
 ## 1. Appium basics
 
 **Beginner**

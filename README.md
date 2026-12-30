@@ -99,6 +99,7 @@ For `bundle exec cucumber`, start Appium first in another terminal: `npm run app
 - [docs/jenkins-and-ios.md](docs/jenkins-and-ios.md): run the suite from Jenkins, and what changes for iOS
 - [docs/framework-design.md](docs/framework-design.md): architecture, patterns, enterprise trade-offs, devices and clouds
 - [docs/interview-prep.md](docs/interview-prep.md): beginner to advanced questions, real scenarios, common mistakes
+- [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview): a two-minute answer, design choices, one problem solved, follow-up questions
 - [docs/modernization-report.md](docs/modernization-report.md): what changed in the 2026 update and why
 
 ## Best practices shown here

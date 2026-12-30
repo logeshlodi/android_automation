@@ -9,6 +9,10 @@
 - Same scenarios, steps, tags and assertions; CI runs the same tests
 - The search scenario (tagged `@wip`, never run) now runs in CI: "press return button on soft keyboard" sends the keyboard's Search action (`mobile: performEditorAction`) instead of KEYCODE_ENTER, which closed the search without opening the conversion
 
+### Interview notes (December 29, 2026)
+
+- Added "How to explain this repo in an interview" to `docs/interview-prep.md`: a two-minute answer, design choices with their trade-offs, one problem solved (STAR), follow-up questions and what to improve next. Linked from the README.
+
 ## 2.0.0 (2026-12)
 
 ### Phase 1: foundation
