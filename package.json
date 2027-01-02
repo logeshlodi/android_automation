@@ -11,7 +11,7 @@
     "appium:doctor": "appium driver doctor uiautomator2"
   },
   "devDependencies": {
-    "appium": "4.1.0",
+    "appium": "4.2.0",
     "appium-uiautomator2-driver": "10.13.0"
   }
 }
